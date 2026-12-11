@@ -1,12 +1,12 @@
 backend:
   name: github
-  repo: ramirezgeremy5-cloud/Portafolios # ⚠️ CAMBIA ESTO POR EL NOMBRE DE TU REPO
+  repo: ramirezgeremy5-cloud/Portafolios
   branch: main
   base_url: https://decap-cms-oauth.netlify.app
   auth_endpoint: /auth
 
-# Rutas apuntando a la carpeta page/
-media_folder: "page/img/proyectos"
+# Rutas del repositorio de GitHub (Dónde se guardan los archivos realmente)
+media_folder: "public/page/img/proyectos"
 public_folder: "/img/proyectos"
 
 collections:
@@ -15,7 +15,8 @@ collections:
     files:
       - name: "proyectos"
         label: "Lista de Proyectos"
-        file: "page/datos/proyectos.json" # Guardará el JSON aquí
+        # Ruta exacta en GitHub
+        file: "public/page/datos/proyectos.json"
         fields:
           - label: "Proyectos"
             name: "proyectos"

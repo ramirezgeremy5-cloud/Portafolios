@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
   <title>Gestor de Proyectos</title>
+  <!-- Forzamos a que todas las rutas relativas se basen en la raíz del sitio -->
+  <base href="/admin/">
 </head>
 <body>
-  <!-- El data-config-path con "/" inicial fuerza la búsqueda desde la raíz -->
-  <script src="https://cdn.jsdelivr.net/npm/decap-cms@^3.0.0/dist/decap-cms.js" data-config-path="../admin/config.yml"></script>
+  <!-- Script estándar de Decap CMS -->
+  <script src="https://cdn.jsdelivr.net/npm/decap-cms@^3.0.0/dist/decap-cms.js"></script>
 </body>
 </html>
