@@ -1,58 +1,71 @@
 // js/app.js
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   const contenedor = document.getElementById("lista-proyectos");
   if (!contenedor) return;
 
-  if (typeof proyectos === "undefined" || proyectos.length === 0) {
-    contenedor.innerHTML = `<p class="vacio">Aún no hay proyectos. ¡Vuelve pronto!</p>`;
-    return;
-  }
+  try {
+    // 1. Cargamos los datos desde el JSON que gestiona Decap CMS
+    const respuesta = await fetch("datos/proyectos.json");
+    
+    // Si el archivo no existe o hay error, lanzamos excepción para ir al catch
+    if (!respuesta.ok) throw new Error("No se pudo cargar el JSON");
 
-  // Ordenar por fecha (más recientes primero)
-  const ordenados = [...proyectos].sort(
-    (a, b) => new Date(b.fecha) - new Date(a.fecha)
-  );
+    const data = await respuesta.json();
+    const proyectos = data.proyectos || [];
 
-  const fragmento = document.createDocumentFragment();
+    // 2. Si está vacío, mostramos mensaje
+    if (proyectos.length === 0) {
+      contenedor.innerHTML = `<p class="vacio">Aún no hay proyectos. ¡Vuelve pronto!</p>`;
+      return;
+    }
 
-  ordenados.forEach((p) => {
-    // Toda la tarjeta es un <a> que va a GitHub
-    const card = document.createElement("a");
-    card.className = "proyecto";
-    card.href = p.github;
-    card.target = "_blank";
-    card.rel = "noopener";
-    card.setAttribute("aria-label", `Ver ${p.titulo} en GitHub`);
+    // 3. Ordenar por fecha (más recientes primero)
+    const ordenados = [...proyectos].sort(
+      (a, b) => new Date(b.fecha) - new Date(a.fecha)
+    );
 
-    const chips = (p.tecnologias || [])
-      .map((t) => `<span class="chip">${t}</span>`)
-      .join("");
+    const fragmento = document.createDocumentFragment();
 
-    const fecha = p.fecha
-      ? new Date(p.fecha).toLocaleDateString("es-ES", {
-          year: "numeric",
-          month: "long"
-        })
-      : "";
+    // 4. Renderizar cada proyecto
+    ordenados.forEach((p) => {
+      // Ahora es un <article> en lugar de <a>, porque no hay link a GitHub
+      const card = document.createElement("article");
+      card.className = "proyecto";
 
-    card.innerHTML = `
-      <div class="proyecto__imagen">
-        <img src="${p.imagen}" alt="Captura de ${p.titulo}" loading="lazy">
-      </div>
-      <div class="proyecto__contenido">
-        <div class="proyecto__header">
-          <h3>${p.titulo}</h3>
-          ${fecha ? `<time class="proyecto__fecha">${fecha}</time>` : ""}
+      const chips = (p.tecnologias || [])
+        .map((t) => `<span class="chip">${t}</span>`)
+        .join("");
+
+      const fecha = p.fecha
+        ? new Date(p.fecha).toLocaleDateString("es-ES", {
+            year: "numeric",
+            month: "long"
+          })
+        : "";
+
+      card.innerHTML = `
+        <div class="proyecto__imagen">
+          <img src="${p.imagen}" alt="Captura de ${p.titulo}" loading="lazy">
         </div>
-        <p>${p.descripcion}</p>
-        <div class="proyecto__chips">${chips}</div>
-        <span class="proyecto__link">Ver en GitHub →</span>
-      </div>
-    `;
+        <div class="proyecto__contenido">
+          <div class="proyecto__header">
+            <h3>${p.titulo}</h3>
+            ${fecha ? `<time class="proyecto__fecha">${fecha}</time>` : ""}
+          </div>
+          <p>${p.descripcion}</p>
+          <div class="proyecto__chips">${chips}</div>
+        </div>
+      `;
 
-    fragmento.appendChild(card);
-  });
+      fragmento.appendChild(card);
+    });
 
-  contenedor.appendChild(fragmento);
+    contenedor.appendChild(fragmento);
+
+  } catch (error) {
+    // Si el JSON no existe todavía (porque no has creado ningún proyecto aún)
+    console.warn("Aviso:", error.message);
+    contenedor.innerHTML = `<p class="vacio">Aún no hay proyectos. ¡Vuelve pronto!</p>`;
+  }
 });

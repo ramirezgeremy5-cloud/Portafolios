@@ -1,22 +1,27 @@
 backend:
   name: github
-  repo: ramirezgeremy5-cloud/tu-repo-aqui # ⚠️ CAMBIA ESTO por el nombre real de tu repositorio
+  repo: ramirezgeremy5-cloud/tu-repo-aqui # ⚠️ CAMBIA por tu repo real
   branch: main
   base_url: https://decap-cms-oauth.netlify.app
   auth_endpoint: /auth
 
-# Carpeta donde se guardarán las imágenes que subas
 media_folder: "img/proyectos"
 public_folder: "/img/proyectos"
 
 collections:
-  - name: "proyectos"
-    label: "Proyectos"
-    folder: "datos/proyectos"
-    create: true
-    fields:
-      - { label: "Título", name: "titulo", widget: "string" }
-      - { label: "Descripción", name: "descripcion", widget: "text" }
-      - { label: "Captura de pantalla", name: "imagen", widget: "image" }
-      - { label: "Tecnologías", name: "tecnologias", widget: "list", default: [] }
-      - { label: "Fecha", name: "fecha", widget: "datetime" }
+  - name: "portafolio"
+    label: "Portafolio"
+    files:
+      - name: "proyectos"
+        label: "Lista de Proyectos"
+        file: "datos/proyectos.json"
+        fields:
+          - label: "Proyectos"
+            name: "proyectos"
+            widget: "list"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - { label: "Descripción", name: "descripcion", widget: "text" }
+              - { label: "Captura de pantalla", name: "imagen", widget: "image" }
+              - { label: "Tecnologías", name: "tecnologias", widget: "list", default: [] }
+              - { label: "Fecha", name: "fecha", widget: "datetime" }
