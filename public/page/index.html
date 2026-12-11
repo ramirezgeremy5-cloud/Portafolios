@@ -6,9 +6,16 @@
   <meta name="description" content="Portafolio de Geremy Ramirez - Proyectos en programación">
   <meta name="author" content="Geremy Ramirez">
   <title>Geremy Ramirez | Portafolio</title>
+  
+  <!-- Fuentes Pixel/Retro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
   <link rel="stylesheet" href="css/estilos.css">
 </head>
-<body>
+<body class="fondo-pixel">
 
   <!-- NAVBAR -->
   <nav class="navbar">
@@ -41,6 +48,7 @@
     <!-- Proyectos -->
     <section id="proyectos" class="proyectos">
       <h2 class="seccion__titulo">Proyectos</h2>
+      <!-- Aquí app.js inyectará las tarjetas -->
       <div id="lista-proyectos" class="proyectos__grid"></div>
     </section>
 
@@ -65,6 +73,7 @@
     </div>
   </footer>
 
+  <!-- Scripts: primero datos, luego lógica -->
   <script src="datos/proyectos.js"></script>
   <script src="js/app.js"></script>
 </body>
