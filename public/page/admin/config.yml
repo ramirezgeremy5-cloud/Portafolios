@@ -2,10 +2,11 @@ backend:
   name: github
   repo: ramirezgeremy5-cloud/Portafolios
   branch: main
-  base_url: https://decap-cms-oauth.netlify.app
-  auth_endpoint: /auth
+  # auth_endpoint: /auth  <- ELIMINA ESTA LÍNEA
+  # base_url: https://decap-cms-oauth.netlify.app <- ELIMINA ESTA LÍNEA
+  identity:
+    client_id: Ov23ctATQd1xkXWewMyk # ⚠️ El Client ID que obtuviste en GitHub
 
-# Rutas del repositorio de GitHub (Dónde se guardan los archivos realmente)
 media_folder: "public/page/img/proyectos"
 public_folder: "/img/proyectos"
 
@@ -15,7 +16,6 @@ collections:
     files:
       - name: "proyectos"
         label: "Lista de Proyectos"
-        # Ruta exacta en GitHub
         file: "public/page/datos/proyectos.json"
         fields:
           - label: "Proyectos"
