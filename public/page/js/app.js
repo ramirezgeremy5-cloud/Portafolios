@@ -4,7 +4,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const contenedor = document.getElementById("lista-proyectos");
   if (!contenedor) return;
 
-  // Si no hay proyectos, mostramos mensaje
   if (typeof proyectos === "undefined" || proyectos.length === 0) {
     contenedor.innerHTML = `<p class="vacio">Aún no hay proyectos. ¡Vuelve pronto!</p>`;
     return;
@@ -15,27 +14,21 @@ document.addEventListener("DOMContentLoaded", () => {
     (a, b) => new Date(b.fecha) - new Date(a.fecha)
   );
 
-  // Construir tarjetas
   const fragmento = document.createDocumentFragment();
 
   ordenados.forEach((p) => {
-    const card = document.createElement("article");
+    // Toda la tarjeta es un <a> que va a GitHub
+    const card = document.createElement("a");
     card.className = "proyecto";
+    card.href = p.github;
+    card.target = "_blank";
+    card.rel = "noopener";
+    card.setAttribute("aria-label", `Ver ${p.titulo} en GitHub`);
 
-    // Chips de tecnologías
     const chips = (p.tecnologias || [])
       .map((t) => `<span class="chip">${t}</span>`)
       .join("");
 
-    // Enlaces
-    const linkRepo = p.enlace
-      ? `<a href="${p.enlace}" target="_blank" rel="noopener" class="btn">Ver código</a>`
-      : "";
-    const linkDemo = p.demo
-      ? `<a href="${p.demo}" target="_blank" rel="noopener" class="btn btn--ghost">Demo</a>`
-      : "";
-
-    // Fecha legible
     const fecha = p.fecha
       ? new Date(p.fecha).toLocaleDateString("es-ES", {
           year: "numeric",
@@ -44,15 +37,17 @@ document.addEventListener("DOMContentLoaded", () => {
       : "";
 
     card.innerHTML = `
-      <div class="proyecto__header">
-        <h3>${p.titulo}</h3>
-        ${fecha ? `<time class="proyecto__fecha">${fecha}</time>` : ""}
+      <div class="proyecto__imagen">
+        <img src="${p.imagen}" alt="Captura de ${p.titulo}" loading="lazy">
       </div>
-      <p>${p.descripcion}</p>
-      <div class="proyecto__chips">${chips}</div>
-      <div class="proyecto__acciones">
-        ${linkRepo}
-        ${linkDemo}
+      <div class="proyecto__contenido">
+        <div class="proyecto__header">
+          <h3>${p.titulo}</h3>
+          ${fecha ? `<time class="proyecto__fecha">${fecha}</time>` : ""}
+        </div>
+        <p>${p.descripcion}</p>
+        <div class="proyecto__chips">${chips}</div>
+        <span class="proyecto__link">Ver en GitHub →</span>
       </div>
     `;
 
