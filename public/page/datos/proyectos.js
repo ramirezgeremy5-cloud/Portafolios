@@ -1,27 +1,24 @@
-// Cada imagen debe estar en la carpeta img/
-const PROYECTOS = [
+// datos/proyectos.js
+// 👇 Edita este array para agregar, quitar o modificar tus proyectos
+
+const proyectos = [
   {
-    titulo: "Calculadora JS",
-    descripcion: "Calculadora básica con operaciones y diseño responsive.",
-    fecha: "2025-01-15",
-    tecnologias: ["HTML", "CSS", "JS"],
-    enlace: "https://github.com/tu-usuario/calculadora",
-    imagen: "img/calculadora.png"
+    id: 1,
+    titulo: "Mi primer proyecto",
+    descripcion: "Una descripción corta de qué hace y qué aprendiste.",
+    tecnologias: ["HTML", "CSS", "JavaScript"],
+    enlace: "https://github.com/tu-usuario/proyecto1",
+    demo: null, // o "https://tu-demo.com" si tienes deploy
+    fecha: "2025-01-15"
   },
   {
-    titulo: "To-Do List",
-    descripcion: "Lista de tareas con guardado en localStorage.",
-    fecha: "2025-02-01",
-    tecnologias: ["JS"],
-    enlace: "https://github.com/tu-usuario/todo",
-    imagen: "img/todo.png"
-  },
-  {
-    titulo: "Landing Page",
-    descripcion: "Página de aterrizaje con animaciones CSS.",
-    fecha: "2025-02-20",
-    tecnologias: ["HTML", "CSS"],
-    enlace: "https://github.com/tu-usuario/landing",
-    imagen: "img/landing.png"
+    id: 2,
+    titulo: "App de tareas",
+    descripcion: "Lista de tareas con localStorage y filtros.",
+    tecnologias: ["JavaScript", "CSS"],
+    enlace: "https://github.com/tu-usuario/todo-app",
+    demo: null,
+    fecha: "2025-03-10"
   }
+  // 👇 Agrega más objetos aquí con el mismo formato
 ];
