@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: ramirezgeremy5-cloud/tu-repo-aqui # ⚠️ CAMBIA por tu repo real
+  repo: ramirezgeremy5-cloud/tu-repo-real
   branch: main
   base_url: https://decap-cms-oauth.netlify.app
   auth_endpoint: /auth

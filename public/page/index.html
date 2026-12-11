@@ -48,7 +48,7 @@
     <!-- Proyectos -->
     <section id="proyectos" class="proyectos">
       <h2 class="seccion__titulo">Proyectos</h2>
-      <!-- Aquí app.js inyectará las tarjetas -->
+      <!-- Aquí app.js inyectará las tarjetas desde el JSON -->
       <div id="lista-proyectos" class="proyectos__grid"></div>
     </section>
 
@@ -56,7 +56,7 @@
     <aside id="sobre-mi" class="sobre-mi">
       <h2>Sobre mí</h2>
       <p>
-        Soy Geremy Ramirez, también conocido como GerenteDev, programador y desarrollador, aqupi dejo visible mis proyectos realzados.
+        Soy Geremy Ramirez, también conocido como GerenteDev, programador y desarrollador. Aquí dejo visibles mis proyectos realizados.
       </p>
     </aside>
 
@@ -64,15 +64,14 @@
 
   <!-- FOOTER -->
   <footer id="contacto" class="footer">
-    <p>© 2026 Ing.Geremy Ramirez · todos los derechos reservados</p>
+    <p>© 2026 Ing. Geremy Ramirez · Todos los derechos reservados</p>
     <div class="footer__links">
       <a href="mailto:ramirezgeremy5@gmail.com">Gmail</a>
       <a href="https://github.com/ramirezgeremy5-cloud" target="_blank" rel="noopener">Github - GerenteDev</a>
     </div>
   </footer>
 
-  <!-- Scripts: primero datos, luego lógica -->
-  <script src="datos/proyectos.js"></script>
+  <!-- Script de lógica (lee el JSON generado por Decap CMS) -->
   <script src="js/app.js"></script>
 </body>
 </html>

@@ -156,14 +156,13 @@ body.fondo-pixel {
   border: 3px solid var(--borde-negro);
   border-radius: var(--radio);
   overflow: hidden;
-  text-decoration: none;
-  color: inherit;
-  transition: transform .2s, box-shadow .2s;
+  transition: box-shadow .2s; /* Solo animamos la sombra, no el movimiento */
   /* Sombra dura con tono rojizo */
   box-shadow: 4px 4px 0px var(--borde-negro), 6px 6px 0px var(--acento); 
 }
+
+/* Al hacer hover, solo la sombra crece un poco (parece interactivo pero no es link) */
 .proyecto:hover {
-  transform: translate(-2px, -2px);
   box-shadow: 6px 6px 0px var(--borde-negro), 9px 9px 0px var(--acento);
 }
 
@@ -235,19 +234,6 @@ body.fondo-pixel {
   padding: .2rem .55rem;
   border-radius: 4px;
   border: 2px solid var(--acento); /* Contorno rojo */
-}
-
-/* Enlace inferior */
-.proyecto__link {
-  margin-top: .5rem;
-  font-size: 1.2rem;
-  font-weight: bold;
-  color: var(--acento);
-  text-shadow: 1px 1px 0 #000;
-}
-.proyecto:hover .proyecto__link { 
-  color: var(--acento-hover);
-  text-decoration: underline; 
 }
 
 /* Estado vacío */
