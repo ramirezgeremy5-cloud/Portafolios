@@ -3,18 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi Portafolio</title>
+  <meta name="description" content="Portafolio de Geremy Ramirez - Proyectos en programación">
+  <title>Geremy Ramirez | Portafolio</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-  <header>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar__container">
+      <a href="#" class="navbar__logo">Geremy<span>.dev</span></a>
+
+      <input type="checkbox" id="menu-toggle" class="navbar__toggle">
+      <label for="menu-toggle" class="navbar__burger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </label>
+
+      <ul class="navbar__menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HEADER / HERO -->
+  <header class="hero" id="inicio">
     <h1>Mi Portafolio</h1>
-    <p>Geremy Ramirez - Proyectos en Programaciòn</p>
+    <p>Geremy Ramirez · Proyectos en programación</p>
   </header>
 
-  <main id="lista-proyectos"></main>
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="contenedor">
 
-  <!-- Orden importante: primero los datos, luego la lógica -->
+    <!-- Lista de proyectos (los inyecta app.js) -->
+    <section id="proyectos" class="proyectos">
+      <h2 class="seccion__titulo">Proyectos</h2>
+      <div id="lista-proyectos" class="proyectos__grid"></div>
+    </section>
+
+    <!-- Sobre mí -->
+    <aside id="sobre-mi" class="sobre-mi">
+      <h2>Sobre mí</h2>
+      <p>
+        Soy Geremy Ramirez, desarrollador en formación. Aquí comparto mis
+        proyectos, aprendizajes y experimentos con código.
+      </p>
+    </aside>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="contacto" class="footer">
+    <p>© 2025 Geremy Ramirez · Hecho con ❤️ y código</p>
+    <div class="footer__links">
+      <a href="mailto:tu@email.com">Email</a>
+      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </footer>
+
+  <!-- Scripts: primero datos, luego lógica -->
   <script src="datos/proyectos.js"></script>
   <script src="js/app.js"></script>
 </body>
