@@ -129,6 +129,9 @@ window.abrirGaleria = (proyectoIndex) => {
   
   indiceActual = 0;
   actualizarModal();
+  
+  // MEJORA: Bloquear el scroll del fondo
+  document.body.style.overflow = "hidden";
   document.getElementById("modal-galeria").style.display = "flex";
 };
 
@@ -145,6 +148,8 @@ function actualizarModal() {
 
 document.getElementById("modal-cerrar").onclick = () => {
   document.getElementById("modal-galeria").style.display = "none";
+  // MEJORA: Restaurar el scroll
+  document.body.style.overflow = "auto";
 };
 
 document.getElementById("modal-prev").onclick = () => {
@@ -170,11 +175,16 @@ window.abrirTexto = (proyectoIndex) => {
   
   document.getElementById("modal-texto-titulo").textContent = proyecto.titulo;
   document.getElementById("modal-texto-descripcion").textContent = proyecto.descripcion;
+  
+  // MEJORA: Bloquear el scroll del fondo
+  document.body.style.overflow = "hidden";
   document.getElementById("modal-texto").style.display = "flex";
 };
 
 document.getElementById("modal-texto-cerrar").onclick = () => {
   document.getElementById("modal-texto").style.display = "none";
+  // MEJORA: Restaurar el scroll
+  document.body.style.overflow = "auto";
 };
 
 // ==========================================
@@ -186,8 +196,10 @@ window.onclick = (event) => {
   
   if (event.target === modalGaleria) {
     modalGaleria.style.display = "none";
+    document.body.style.overflow = "auto"; // Restaurar scroll
   }
   if (event.target === modalTexto) {
     modalTexto.style.display = "none";
+    document.body.style.overflow = "auto"; // Restaurar scroll
   }
 };

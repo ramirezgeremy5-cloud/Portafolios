@@ -177,7 +177,6 @@ body.fondo-pixel {
    ============================================ */
 .proyectos__grid {
   display: grid;
-  /* Un poco más anchas las tarjetas y con más separación */
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 2.5rem; 
 }
@@ -188,7 +187,6 @@ body.fondo-pixel {
 .proyecto {
   display: flex;
   flex-direction: column;
-  /* Fondo semitransparente con desenfoque */
   background: rgba(26, 29, 46, 0.85); 
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -262,7 +260,6 @@ body.fondo-pixel {
   color: var(--texto);
   text-shadow: 1px 1px 0 #000;
   line-height: 1.5;
-  
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -282,7 +279,6 @@ body.fondo-pixel {
   font-size: 1.2rem;
   flex: 1;
   opacity: 0.9;
-  
   display: -webkit-box;
   -webkit-line-clamp: 5;
   -webkit-box-orient: vertical;
@@ -303,7 +299,6 @@ body.fondo-pixel {
   transition: all 0.2s;
   width: fit-content;
 }
-
 .proyecto__leer-mas:hover {
   background: var(--acento);
   color: #fff;
@@ -580,47 +575,161 @@ body.fondo-pixel {
 }
 
 /* ============================================
-   RESPONSIVE
+   RESPONSIVE (Letras Grandes y Botones Fáciles)
    ============================================ */
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+  /* 1. Subimos la letra base para que todo se lea grande */
+  body {
+    font-size: 1.5rem; 
+  }
+
+  .contenedor {
+    padding: 0 1rem 3rem; 
+    gap: 2rem;
+  }
+
+  /* 2. Navbar y Menú */
   .navbar__burger { display: flex; }
   .navbar__menu {
     position: absolute;
     top: 100%; left: 0; right: 0;
     background: #151726;
     flex-direction: column;
-    padding: 1rem 1.25rem;
-    gap: 1rem;
+    padding: 1rem;
+    gap: 1.5rem; 
     border-bottom: 3px solid var(--borde-negro);
     display: none;
+    text-align: center;
+  }
+  .navbar__menu a {
+    font-size: 1.4rem; /* Enlaces del menú grandes */
+    padding: 0.5rem;
   }
   .navbar__toggle:checked ~ .navbar__menu { display: flex; }
 
-  /* Ajustes del modal para móviles */
+  /* 3. Hero (Portada) */
+  .hero { padding: 3rem 1rem 2rem; }
+  .hero h1 { font-size: 1.8rem; } 
+  .hero p { 
+    font-size: 1.4rem; 
+    padding: 0.8rem; 
+    line-height: 1.3;
+  }
+  .hero__btn {
+    font-size: 0.9rem; 
+    padding: 1rem 1.5rem;
+    width: 100%; /* Botón de "Ver proyectos" ocupa todo el ancho */
+    text-align: center;
+  }
+
+  /* 4. Tarjetas de Proyectos */
+  .proyectos__grid {
+    grid-template-columns: 1fr; /* Una tarjeta por fila, no se aprietan */
+    gap: 2rem;
+  }
+  .proyecto__header h3 { font-size: 0.9rem; } 
+  .proyecto__contenido p { font-size: 1.4rem; } 
+  .proyecto__leer-mas {
+    font-size: 0.8rem;
+    padding: 0.8rem;
+    width: 100%; /* Botón de leer más gigante */
+    text-align: center;
+  }
+  .chip {
+    font-size: 1.1rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  /* 5. Modales (Galería y Texto) */
+  .modal__contenido {
+    width: 100%;
+    padding: 0 10px;
+  }
+  
+  /* Botón de cerrar (X) gigante, fácil de tocar */
+  .modal__cerrar {
+    top: 10px;
+    right: 10px;
+    font-size: 3.5rem;
+    background: rgba(0, 0, 0, 0.8);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    line-height: 0.8;
+    z-index: 1001;
+    border: 2px solid var(--acento);
+  }
+  
+  .modal__imagen { 
+    max-height: 55vh; 
+    width: 100%;
+    object-fit: contain;
+  }
+
+  /* Controles del modal (botones de siguiente/anterior) */
   .modal__controles {
     flex-direction: column;
     gap: 0.8rem;
   }
   .modal__btn {
     width: 100%;
+    padding: 1rem;
+    font-size: 0.9rem; 
+  }
+  .modal__contador {
+    width: 100%;
     text-align: center;
+    padding: 1rem;
+    font-size: 1.1rem;
   }
-  .modal__cerrar {
-    top: 10px;
-    right: 20px;
-    font-size: 2.5rem;
-  }
-  .modal__imagen {
-    max-height: 50vh;
+  .modal__descripcion {
+    font-size: 1.4rem;
+    padding: 1rem;
   }
 
-  /* Ajustes de "Sobre mí" para móviles */
+  /* Texto del modal de lectura */
+  .modal-texto__titulo { font-size: 1rem; }
+  .modal-texto__descripcion {
+    max-height: 60vh;
+    font-size: 1.4rem; /* Letra grande para leer cómodo */
+    padding: 1.2rem;
+    text-align: left;
+  }
+
+  /* 6. Sección "Sobre mí" */
+  .sobre-mi {
+    padding: 1.2rem;
+  }
   .sobre-mi__contenido {
     flex-direction: column;
     align-items: center;
     text-align: center;
   }
+  .sobre-mi__avatar {
+    width: 120px; /* Avatar más grande */
+    height: 120px;
+  }
+  .sobre-mi__texto p {
+    font-size: 1.4rem;
+  }
   .sobre-mi__skills {
     justify-content: center;
+  }
+
+  /* 7. Footer (Redes) */
+  .footer {
+    padding: 2rem 1rem;
+  }
+  .footer p {
+    font-size: 1.2rem;
+  }
+  .footer__links {
+    gap: 1rem;
+  }
+  .footer__links a {
+    font-size: 2.5rem; /* Iconos de redes gigantes */
   }
 }
