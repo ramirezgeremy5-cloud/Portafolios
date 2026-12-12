@@ -228,11 +228,22 @@ body.fondo-pixel {
   color: var(--suave);
   white-space: nowrap;
 }
+
+/* ============================================
+   TEXTO DE LA TARJETA (LÍMITE DE LÍNEAS)
+   ============================================ */
 .proyecto__contenido p {
   color: var(--texto);
   font-size: 1.2rem;
   flex: 1;
   opacity: 0.9;
+  
+  /* Limita el texto a 5 líneas y añade puntos suspensivos */
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Chips */
@@ -331,7 +342,7 @@ body.fondo-pixel {
 }
 
 /* ============================================
-   MODAL DE GALERÍA (NUEVO)
+   MODAL DE GALERÍA
    ============================================ */
 .modal {
   display: none;
