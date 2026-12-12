@@ -2,10 +2,8 @@ backend:
   name: github
   repo: ramirezgeremy5-cloud/Portafolios
   branch: main
-  # auth_endpoint: /auth  <- ELIMINA ESTA LÍNEA
-  # base_url: https://decap-cms-oauth.netlify.app <- ELIMINA ESTA LÍNEA
-  identity:
-    client_id: Ov23ctATQd1xkXWewMyk # ⚠️ El Client ID que obtuviste en GitHub
+  base_url: https://portafolio-oauth-proxy.onrender.com # ⚠️ La URL de tu proxy en Render
+  auth_endpoint: /auth
 
 media_folder: "public/page/img/proyectos"
 public_folder: "/img/proyectos"
