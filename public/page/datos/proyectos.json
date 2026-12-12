@@ -67,7 +67,8 @@
           "descripcion_imagen": "Panel Principal"
         }
       ],
-      "descripcion": "Se llevó a cabo modificaciones y mantenimiento correctivo al sistema, para luego ser alojado a su respectivo hosting en Wasmer y poder ser usado de forma web/online."
+      "descripcion": "Se llevó a cabo modificaciones y mantenimiento correctivo al sistema, para luego ser alojado a su respectivo hosting en Wasmer y poder ser usado de forma web/online.",
+      "fecha": "2026-11-05T02:34:00.000-04:00"
     }
   ]
 }
