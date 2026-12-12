@@ -49,6 +49,25 @@
           "descripcion_imagen": "Módulo de Gestión de usuarios y personal"
         }
       ]
+    },
+    {
+      "tecnologias": [
+        "Gestión de Base de Datos",
+        "Gestión de Usuarios",
+        "Carga y Descarga de Documentos"
+      ],
+      "titulo": "Hosting Web para el Sistema Clínica del SADET",
+      "galeria": [
+        {
+          "imagen": "/img/proyectos/captura-de-pantalla-2026-12-12-022600.png",
+          "descripcion_imagen": "Sistema Clínico"
+        },
+        {
+          "imagen": "/img/proyectos/captura-de-pantalla-2026-12-12-023042.png",
+          "descripcion_imagen": "Panel Principal"
+        }
+      ],
+      "descripcion": "Se llevó a cabo modificaciones y mantenimiento correctivo al sistema, para luego ser alojado a su respectivo hosting en Wasmer y poder ser usado de forma web/online."
     }
   ]
 }
