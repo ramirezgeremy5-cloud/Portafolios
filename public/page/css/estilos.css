@@ -352,7 +352,7 @@ body.fondo-pixel {
 }
 
 /* ============================================
-   FOOTER
+   FOOTER (Iconos de Redes Sociales)
    ============================================ */
 .footer {
   text-align: center;
@@ -367,7 +367,7 @@ body.fondo-pixel {
 }
 
 .footer p {
-  margin-bottom: 1rem; 
+  margin-bottom: 1.5rem; 
   text-shadow: 1px 1px 0 #000;
 }
 
@@ -382,19 +382,21 @@ body.fondo-pixel {
   color: var(--acento); 
   text-decoration: none; 
   transition: all 0.2s ease;
-  text-shadow: 1px 1px 0 #000;
-  font-weight: bold;
-  padding: 0.3rem 0.8rem;
-  border-radius: 4px;
+  font-size: 2rem; /* Tamaño grande para los iconos de FontAwesome */
+  padding: 0.5rem;
+  border-radius: 8px;
   border: 2px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .footer__links a:hover { 
   color: var(--texto);
   background: var(--acento);
-  text-shadow: none;
   border-color: var(--borde-negro);
-  text-decoration: none; 
+  transform: translateY(-4px); /* Efecto de salto */
+  box-shadow: 3px 3px 0 var(--borde-negro);
 }
 
 /* ============================================

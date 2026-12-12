@@ -3,13 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portafolio de Geremy Ramirez - Proyectos en programación">
+  <meta name="description" content="Portafolio y blog de Geremy Ramirez - Proyectos, experimentos y programación.">
   <meta name="author" content="Geremy Ramirez">
-  <title>Geremy Ramirez | Portafolio</title>
+  <title>Geremy Ramirez | Desarrollador y Creador</title>
   
+  <link rel="icon" href="img/favicon.png" type="image/png">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Geremy Ramirez | Desarrollador y Creador">
+  <meta property="og:description" content="Explora mis proyectos, experimentos y aprendizajes en programación.">
+  <meta property="og:image" content="https://portafolios-geremy-ramirez.onrender.com/img/preview.jpg">
+  <meta property="og:url" content="https://portafolios-geremy-ramirez.onrender.com/">
+
+  <!-- Fuentes (Pixel y Retro) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome para los iconos de redes sociales -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body class="fondo-pixel">
@@ -31,30 +44,67 @@
     </div>
   </nav>
 
-  <!-- HERO -->
+  <!-- HERO (Enfoque Blog/Portafolio) -->
   <header class="hero" id="inicio">
-    <h1>Mi Portafolio</h1>
-    <p>Geremy Ramirez · Proyectos en programación</p>
+    <h1>Hola, soy Geremy</h1>
+    <p>Desarrollador Web · Creador de contenido y experimentos</p>
+    <div class="hero__botones">
+      <a href="#proyectos" class="hero__btn">Ver mis proyectos</a>
+    </div>
   </header>
 
   <!-- CONTENIDO PRINCIPAL -->
   <main class="contenedor">
+    
+    <!-- Proyectos -->
     <section id="proyectos" class="proyectos">
       <h2 class="seccion__titulo">Proyectos</h2>
       <div id="lista-proyectos" class="proyectos__grid"></div>
     </section>
 
+    <!-- Sobre mí -->
     <aside id="sobre-mi" class="sobre-mi">
       <h2>Sobre mí</h2>
-      <p>Soy Geremy Ramirez, también conocido como GerenteDev, programador y desarrollador. Aquí dejo visibles mis proyectos realizados.</p>
+      <div class="sobre-mi__contenido">
+        <img src="img/avatar.png" alt="Avatar de Geremy" class="sobre-mi__avatar">
+        
+        <div class="sobre-mi__texto">
+          <p>Soy Geremy Ramirez, también conocido como GerenteDev. Me apasiona crear cosas para la web, experimentar con nuevas tecnologías y compartir lo que aprendo en el camino.</p>
+          
+          <div class="sobre-mi__skills">
+            <span class="chip">HTML</span>
+            <span class="chip">CSS</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">Git</span>
+            <span class="chip">Supabase</span>
+            <span class="chip">React</span>
+          </div>
+        </div>
+      </div>
     </aside>
+
   </main>
 
+  <!-- FOOTER (Redes Sociales con Iconos) -->
   <footer id="contacto" class="footer">
-    <p>© 2026 Ing. Geremy Ramirez · Todos los derechos reservados</p>
+    <p>© 2026 Geremy Ramirez · Hecho con ❤️ y código</p>
+    
     <div class="footer__links">
-      <a href="mailto:ramirezgeremy5@gmail.com">Gmail</a>
-      <a href="https://github.com/ramirezgeremy5-cloud" target="_blank" rel="noopener">Github - GerenteDev</a>
+      <a href="mailto:ramirezgeremy5@gmail.com" title="Gmail" aria-label="Gmail">
+        <i class="fa-solid fa-envelope"></i>
+      </a>
+      <a href="https://github.com/ramirezgeremy5-cloud" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+        <i class="fa-brands fa-github"></i>
+      </a>
+      <a href="https://www.instagram.com/thegerentedev/" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a href="https://www.youtube.com/@TheGerenteDev18" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">
+        <i class="fa-brands fa-youtube"></i>
+      </a>
+      <a href="https://www.tiktok.com/@thegerentedev?lang=es-419" target="_blank" rel="noopener" title="TikTok" aria-label="TikTok">
+        <i class="fa-brands fa-tiktok"></i>
+      </a>
     </div>
   </footer>
 
