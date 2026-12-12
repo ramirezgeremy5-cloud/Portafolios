@@ -100,7 +100,7 @@ body.fondo-pixel {
 .navbar__burger span { width: 24px; height: 2px; background: var(--texto); transition: .3s; }
 
 /* ============================================
-   HERO (Portada)
+   HERO (Portada Mejorada)
    ============================================ */
 .hero {
   text-align: center;
@@ -124,6 +124,39 @@ body.fondo-pixel {
   padding: 0.5rem 1rem;
   border-radius: var(--radio);
   border: 2px solid var(--borde-negro);
+}
+
+/* Botones del Hero */
+.hero__botones {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+.hero__btn {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.7rem;
+  text-decoration: none;
+  padding: 0.8rem 1.2rem;
+  border: 3px solid var(--borde-negro);
+  background: var(--acento);
+  color: #fff;
+  box-shadow: 4px 4px 0px var(--borde-negro);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.hero__btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--borde-negro);
+}
+.hero__btn--outline {
+  background: transparent;
+  color: var(--acento);
+  border-color: var(--acento);
+}
+.hero__btn--outline:hover {
+  background: var(--acento);
+  color: #fff;
 }
 
 /* ============================================
@@ -229,16 +262,13 @@ body.fondo-pixel {
   white-space: nowrap;
 }
 
-/* ============================================
-   TEXTO DE LA TARJETA (LÍMITE DE LÍNEAS)
-   ============================================ */
+/* Texto de la tarjeta con límite de líneas */
 .proyecto__contenido p {
   color: var(--texto);
   font-size: 1.2rem;
   flex: 1;
   opacity: 0.9;
   
-  /* Limita el texto a 5 líneas y añade puntos suspensivos */
   display: -webkit-box;
   -webkit-line-clamp: 5;
   -webkit-box-orient: vertical;
@@ -273,7 +303,7 @@ body.fondo-pixel {
 }
 
 /* ============================================
-   SOBRE MÍ
+   SOBRE MÍ (Mejorado)
    ============================================ */
 .sobre-mi {
   background: var(--tarjeta);
@@ -289,10 +319,36 @@ body.fondo-pixel {
   text-shadow: 1px 1px 0 #000;
   color: var(--acento);
 }
-.sobre-mi p {
+
+/* Contenido de Sobre mí */
+.sobre-mi__contenido {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+.sobre-mi__avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 3px solid var(--borde-negro);
+  box-shadow: 3px 3px 0px var(--acento);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.sobre-mi__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.sobre-mi__texto p {
   color: var(--texto);
   font-size: 1.25rem;
   opacity: 0.9;
+}
+.sobre-mi__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 /* ============================================
@@ -352,7 +408,7 @@ body.fondo-pixel {
   top: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(15, 17, 26, 0.95); /* Fondo oscuro casi sólido */
+  background-color: rgba(15, 17, 26, 0.95);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   align-items: center;
@@ -479,5 +535,15 @@ body.fondo-pixel {
   }
   .modal__imagen {
     max-height: 50vh;
+  }
+
+  /* Ajustes de "Sobre mí" para móviles */
+  .sobre-mi__contenido {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .sobre-mi__skills {
+    justify-content: center;
   }
 }
