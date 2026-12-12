@@ -46,8 +46,8 @@
 
   <!-- HERO (Enfoque Blog/Portafolio) -->
   <header class="hero" id="inicio">
-    <h1>Hola, soy Geremy</h1>
-    <p>Programador Junior · Creador de Contenido</p>
+    <h1>GerenteDev</h1>
+    <p>Hola, soy Geremy · Programador Junior y Creador de Contenido</p>
     <div class="hero__botones">
       <a href="#proyectos" class="hero__btn">Ver mis proyectos</a>
     </div>
@@ -66,11 +66,9 @@
     <aside id="sobre-mi" class="sobre-mi">
       <h2>Sobre mí</h2>
       <div class="sobre-mi__contenido">
-        <!-- ID: avatar-perfil para que JS lo actualice desde el CMS -->
         <img id="avatar-perfil" src="img/avatar.png" alt="Avatar de Geremy" class="sobre-mi__avatar">
         
         <div class="sobre-mi__texto">
-          <!-- ID: bio-perfil para que JS lo actualice desde el CMS -->
           <p id="bio-perfil">Soy Geremy Ramirez, también conocido como GerenteDev. Me apasiona crear cosas para la web, experimentar con nuevas tecnologías y compartir lo que aprendo en el camino.</p>
           
           <div class="sobre-mi__skills">
@@ -98,7 +96,6 @@
       <a href="https://github.com/ramirezgeremy5-cloud" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
         <i class="fa-brands fa-github"></i>
       </a>
-      <!-- IDs para que JS actualice los links si cambian desde el CMS -->
       <a id="link-instagram" href="https://www.instagram.com/thegerentedev/" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
         <i class="fa-brands fa-instagram"></i>
       </a>
@@ -122,6 +119,15 @@
         <span id="modal-contador" class="modal__contador">1 / 3</span>
         <button id="modal-next" class="modal__btn">Siguiente &#10095;</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE TEXTO COMPLETO (NUEVO) -->
+  <div id="modal-texto" class="modal">
+    <span class="modal__cerrar" id="modal-texto-cerrar">&times;</span>
+    <div class="modal__contenido">
+      <h3 id="modal-texto-titulo" class="modal-texto__titulo"></h3>
+      <p id="modal-texto-descripcion" class="modal-texto__descripcion"></p>
     </div>
   </div>
 

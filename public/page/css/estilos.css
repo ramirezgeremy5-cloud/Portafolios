@@ -204,8 +204,8 @@ body.fondo-pixel {
   overflow: hidden;
   background: #000;
   border-bottom: 3px solid var(--borde-negro);
-  position: relative; /* Necesario para posicionar el badge de fotos */
-  cursor: pointer;    /* Indica que se puede hacer clic */
+  position: relative;
+  cursor: pointer;
 }
 .proyecto__imagen img {
   width: 100%;
@@ -246,12 +246,13 @@ body.fondo-pixel {
 .proyecto__header {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: flex-start; 
   gap: .5rem;
+  margin-bottom: 0.5rem;
 }
 .proyecto__header h3 {
   font-family: "Press Start 2P", monospace;
-  font-size: 0.75rem;
+  font-size: 0.7rem; 
   color: var(--texto);
   text-shadow: 1px 1px 0 #000;
   line-height: 1.5;
@@ -274,6 +275,25 @@ body.fondo-pixel {
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* Botón Leer Más */
+.proyecto__leer-mas {
+  background: transparent;
+  border: 2px solid var(--acento);
+  color: var(--acento);
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.6rem;
+  padding: 0.4rem;
+  margin-top: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: fit-content;
+}
+
+.proyecto__leer-mas:hover {
+  background: var(--acento);
+  color: #fff;
 }
 
 /* Chips */
@@ -303,7 +323,7 @@ body.fondo-pixel {
 }
 
 /* ============================================
-   SOBRE MÍ (Mejorado)
+   SOBRE MÍ
    ============================================ */
 .sobre-mi {
   background: var(--tarjeta);
@@ -320,7 +340,6 @@ body.fondo-pixel {
   color: var(--acento);
 }
 
-/* Contenido de Sobre mí */
 .sobre-mi__contenido {
   display: flex;
   gap: 1.5rem;
@@ -334,7 +353,7 @@ body.fondo-pixel {
   box-shadow: 3px 3px 0px var(--acento);
   object-fit: cover;
   flex-shrink: 0;
-  background: #000; /* Fondo por si la imagen no carga */
+  background: #000;
 }
 .sobre-mi__texto {
   display: flex;
@@ -353,7 +372,7 @@ body.fondo-pixel {
 }
 
 /* ============================================
-   FOOTER (Iconos de Redes Sociales)
+   FOOTER
    ============================================ */
 .footer {
   text-align: center;
@@ -383,7 +402,7 @@ body.fondo-pixel {
   color: var(--acento); 
   text-decoration: none; 
   transition: all 0.2s ease;
-  font-size: 2rem; /* Tamaño grande para los iconos de FontAwesome */
+  font-size: 2rem;
   padding: 0.5rem;
   border-radius: 8px;
   border: 2px solid transparent;
@@ -396,7 +415,7 @@ body.fondo-pixel {
   color: var(--texto);
   background: var(--acento);
   border-color: var(--borde-negro);
-  transform: translateY(-4px); /* Efecto de salto */
+  transform: translateY(-4px);
   box-shadow: 3px 3px 0 var(--borde-negro);
 }
 
@@ -503,6 +522,46 @@ body.fondo-pixel {
   border-radius: 4px;
   border: 2px solid var(--borde-negro);
   white-space: nowrap;
+}
+
+/* ============================================
+   MODAL DE TEXTO COMPLETO
+   ============================================ */
+.modal-texto__titulo {
+  font-family: "Press Start 2P", monospace;
+  font-size: 1.2rem;
+  color: var(--acento);
+  margin-bottom: 1.5rem;
+  text-align: center;
+  text-shadow: 2px 2px 0 #000;
+  line-height: 1.5;
+}
+
+.modal-texto__descripcion {
+  color: var(--texto);
+  font-size: 1.3rem;
+  text-align: justify; /* Texto justificado para que se vea más limpio */
+  line-height: 1.6;
+  background: rgba(0,0,0,0.8);
+  padding: 1.5rem;
+  border-radius: var(--radio);
+  border: 2px solid var(--borde-negro);
+  max-width: 90%;
+  max-height: 60vh; /* Evita que el texto se salga de la pantalla */
+  overflow-y: auto; /* Permite scroll si el texto es muy largo */
+}
+
+/* Personalizar la barra de scroll para que se vea retro */
+.modal-texto__descripcion::-webkit-scrollbar {
+  width: 8px;
+}
+.modal-texto__descripcion::-webkit-scrollbar-track {
+  background: #000;
+  border-radius: 4px;
+}
+.modal-texto__descripcion::-webkit-scrollbar-thumb {
+  background: var(--acento);
+  border-radius: 4px;
 }
 
 /* ============================================

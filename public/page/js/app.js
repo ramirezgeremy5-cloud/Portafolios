@@ -13,17 +13,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (resPerfil.ok) {
       const perfil = await resPerfil.json();
       
-      // Actualizar Avatar
       if (perfil.avatar && avatarImg) {
         avatarImg.src = perfil.avatar;
       }
 
-      // Actualizar Bio
       if (perfil.bio && bioTexto) {
         bioTexto.textContent = perfil.bio;
       }
 
-      // Actualizar enlaces de Redes Sociales
       const linkInstagram = document.getElementById("link-instagram");
       if (perfil.instagram && linkInstagram) {
         linkInstagram.href = `https://instagram.com/${perfil.instagram.replace('@', '')}`;
@@ -43,7 +40,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
     }
   } catch (e) {
-    console.warn("Aviso: No se pudo cargar perfil.json. Usando valores por defecto.");
+    console.warn("Aviso: No se pudo cargar perfil.json.");
   }
 
   // ==========================================
@@ -99,11 +96,16 @@ document.addEventListener("DOMContentLoaded", async () => {
             ${fecha ? `<time class="proyecto__fecha">${fecha}</time>` : ""}
           </div>
           <p>${p.descripcion}</p>
+          <!-- BOTÓN NUEVO PARA LEER MÁS -->
+          <button class="proyecto__leer-mas" onclick="abrirTexto(${index})">Leer más</button>
           <div class="proyecto__chips">${chips}</div>
         </div>
       `;
 
+      // Guardamos los datos de la galería y del proyecto completo
       window[`galeria_${index}`] = p.galeria || [];
+      window[`proyecto_${index}`] = p; 
+      
       fragmento.appendChild(card);
     });
 
@@ -159,10 +161,33 @@ document.getElementById("modal-next").onclick = () => {
   }
 };
 
-// Cerrar al hacer clic fuera de la imagen
+// ==========================================
+// 4. LÓGICA DEL MODAL DE TEXTO COMPLETO
+// ==========================================
+window.abrirTexto = (proyectoIndex) => {
+  const proyecto = window[`proyecto_${proyectoIndex}`];
+  if (!proyecto) return;
+  
+  document.getElementById("modal-texto-titulo").textContent = proyecto.titulo;
+  document.getElementById("modal-texto-descripcion").textContent = proyecto.descripcion;
+  document.getElementById("modal-texto").style.display = "flex";
+};
+
+document.getElementById("modal-texto-cerrar").onclick = () => {
+  document.getElementById("modal-texto").style.display = "none";
+};
+
+// ==========================================
+// 5. CERRAR MODALES AL HACER CLIC FUERA
+// ==========================================
 window.onclick = (event) => {
-  const modal = document.getElementById("modal-galeria");
-  if (event.target === modal) {
-    modal.style.display = "none";
+  const modalGaleria = document.getElementById("modal-galeria");
+  const modalTexto = document.getElementById("modal-texto");
+  
+  if (event.target === modalGaleria) {
+    modalGaleria.style.display = "none";
+  }
+  if (event.target === modalTexto) {
+    modalTexto.style.display = "none";
   }
 };
