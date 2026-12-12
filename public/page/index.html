@@ -7,12 +7,9 @@
   <meta name="author" content="Geremy Ramirez">
   <title>Geremy Ramirez | Portafolio</title>
   
-  <!-- Fuentes Pixel/Retro -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-
-  <!-- Estilos -->
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body class="fondo-pixel">
@@ -20,13 +17,11 @@
   <!-- NAVBAR -->
   <nav class="navbar">
     <div class="navbar__container">
-      <a href="#inicio" class="navbar__logo">Gerente<span>Dev</span></a>
-
+      <a href="#inicio" class="navbar__logo">Geremy<span>.dev</span></a>
       <input type="checkbox" id="menu-toggle" class="navbar__toggle">
       <label for="menu-toggle" class="navbar__burger" aria-label="Abrir menú">
         <span></span><span></span><span></span>
       </label>
-
       <ul class="navbar__menu">
         <li><a href="#inicio">Inicio</a></li>
         <li><a href="#proyectos">Proyectos</a></li>
@@ -39,30 +34,22 @@
   <!-- HERO -->
   <header class="hero" id="inicio">
     <h1>Mi Portafolio</h1>
-    <p>Mis Proyectos en General</p>
+    <p>Geremy Ramirez · Proyectos en programación</p>
   </header>
 
   <!-- CONTENIDO PRINCIPAL -->
   <main class="contenedor">
-
-    <!-- Proyectos -->
     <section id="proyectos" class="proyectos">
       <h2 class="seccion__titulo">Proyectos</h2>
-      <!-- Aquí app.js inyectará las tarjetas desde el JSON -->
       <div id="lista-proyectos" class="proyectos__grid"></div>
     </section>
 
-    <!-- Sobre mí -->
     <aside id="sobre-mi" class="sobre-mi">
       <h2>Sobre mí</h2>
-      <p>
-        Soy Geremy Ramirez, también conocido como GerenteDev, programador y desarrollador. Aquí dejo visibles mis proyectos realizados.
-      </p>
+      <p>Soy Geremy Ramirez, también conocido como GerenteDev, programador y desarrollador. Aquí dejo visibles mis proyectos realizados.</p>
     </aside>
-
   </main>
 
-  <!-- FOOTER -->
   <footer id="contacto" class="footer">
     <p>© 2026 Ing. Geremy Ramirez · Todos los derechos reservados</p>
     <div class="footer__links">
@@ -71,7 +58,20 @@
     </div>
   </footer>
 
-  <!-- Script de lógica (lee el JSON generado por Decap CMS) -->
+  <!-- MODAL DE GALERÍA (NUEVO) -->
+  <div id="modal-galeria" class="modal">
+    <span class="modal__cerrar" id="modal-cerrar">&times;</span>
+    <div class="modal__contenido">
+      <img id="modal-imagen" class="modal__imagen" src="" alt="Vista previa">
+      <p id="modal-descripcion" class="modal__descripcion"></p>
+      <div class="modal__controles">
+        <button id="modal-prev" class="modal__btn">&#10094; Anterior</button>
+        <span id="modal-contador" class="modal__contador">1 / 3</span>
+        <button id="modal-next" class="modal__btn">Siguiente &#10095;</button>
+      </div>
+    </div>
+  </div>
+
   <script src="js/app.js"></script>
 </body>
 </html>

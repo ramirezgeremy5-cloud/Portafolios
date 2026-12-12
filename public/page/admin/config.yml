@@ -4,7 +4,6 @@ backend:
   branch: main
   base_url: https://portafolio-oauth-proxy.onrender.com
   auth_endpoint: /auth
-  # Aquí está la pieza que faltaba:
   identity:
     client_id: Ov23ctATQd1xkXWewMyk 
 
@@ -25,6 +24,13 @@ collections:
             fields:
               - { label: "Título", name: "titulo", widget: "string" }
               - { label: "Descripción", name: "descripcion", widget: "text" }
-              - { label: "Captura de pantalla", name: "imagen", widget: "image" }
+              # AQUÍ ESTÁ EL CAMBIO: Una lista de imágenes con descripción
+              - label: "Galería de Imágenes"
+                name: "galeria"
+                widget: "list"
+                summary: '{{fields.descripcion_imagen}}'
+                fields:
+                  - { label: "Imagen", name: "imagen", widget: "image" }
+                  - { label: "Descripción de la imagen", name: "descripcion_imagen", widget: "string" }
               - { label: "Tecnologías", name: "tecnologias", widget: "list", default: [] }
               - { label: "Fecha", name: "fecha", widget: "datetime" }

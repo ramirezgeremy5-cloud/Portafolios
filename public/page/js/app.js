@@ -28,8 +28,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const fragmento = document.createDocumentFragment();
 
     // 4. Renderizar cada proyecto
-    ordenados.forEach((p) => {
-      // Ahora es un <article> en lugar de <a>, porque no hay link a GitHub
+    ordenados.forEach((p, index) => {
       const card = document.createElement("article");
       card.className = "proyecto";
 
@@ -44,9 +43,17 @@ document.addEventListener("DOMContentLoaded", async () => {
           })
         : "";
 
+      // Tomamos la primera imagen de la galería para la portada de la tarjeta
+      const imagenPortada = p.galeria && p.galeria.length > 0 ? p.galeria[0].imagen : "";
+      const totalImagenes = p.galeria ? p.galeria.length : 0;
+      
+      // Si hay más de 1 imagen, mostramos un badge con cuántas más hay
+      const badge = totalImagenes > 1 ? `<span class="proyecto__badge">+${totalImagenes - 1} fotos</span>` : "";
+
       card.innerHTML = `
-        <div class="proyecto__imagen">
-          <img src="${p.imagen}" alt="Captura de ${p.titulo}" loading="lazy">
+        <div class="proyecto__imagen" onclick="abrirGaleria(${index})">
+          <img src="${imagenPortada}" alt="Portada de ${p.titulo}" loading="lazy">
+          ${badge}
         </div>
         <div class="proyecto__contenido">
           <div class="proyecto__header">
@@ -58,6 +65,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         </div>
       `;
 
+      // Guardamos los datos de la galería en el objeto global para que el modal los lea
+      window[`galeria_${index}`] = p.galeria || [];
       fragmento.appendChild(card);
     });
 
@@ -69,3 +78,53 @@ document.addEventListener("DOMContentLoaded", async () => {
     contenedor.innerHTML = `<p class="vacio">Aún no hay proyectos. ¡Vuelve pronto!</p>`;
   }
 });
+
+// --- LÓGICA DEL MODAL DE GALERÍA ---
+let galeriaActual = [];
+let indiceActual = 0;
+
+window.abrirGaleria = (proyectoIndex) => {
+  galeriaActual = window[`galeria_${proyectoIndex}`];
+  if (!galeriaActual || galeriaActual.length === 0) return;
+  
+  indiceActual = 0;
+  actualizarModal();
+  document.getElementById("modal-galeria").style.display = "flex";
+};
+
+function actualizarModal() {
+  const img = document.getElementById("modal-imagen");
+  const desc = document.getElementById("modal-descripcion");
+  const contador = document.getElementById("modal-contador");
+  
+  const item = galeriaActual[indiceActual];
+  img.src = item.imagen;
+  desc.textContent = item.descripcion_imagen || "";
+  contador.textContent = `${indiceActual + 1} / ${galeriaActual.length}`;
+}
+
+document.getElementById("modal-cerrar").onclick = () => {
+  document.getElementById("modal-galeria").style.display = "none";
+};
+
+document.getElementById("modal-prev").onclick = () => {
+  if (indiceActual > 0) {
+    indiceActual--;
+    actualizarModal();
+  }
+};
+
+document.getElementById("modal-next").onclick = () => {
+  if (indiceActual < galeriaActual.length - 1) {
+    indiceActual++;
+    actualizarModal();
+  }
+};
+
+// Cerrar al hacer clic fuera de la imagen
+window.onclick = (event) => {
+  const modal = document.getElementById("modal-galeria");
+  if (event.target === modal) {
+    modal.style.display = "none";
+  }
+};
