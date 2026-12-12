@@ -4,11 +4,14 @@
       "titulo": "Aplicación Web para el Control de Calidad en Venvidrio",
       "descripcion": "El presente proyecto sociotecnológico tiene como objetivo desarrollar e implementar un sistema web centralizado para la gestión de datos y procesos administrativos en el área de Calidad y Control de Productos de Venezolana del Vidrio (VENVIDRIO) C.A., Planta Valera. Mediante observación directa y entrevistas al personal técnico, se diagnosticó una alta dependencia de reportes físicos manuales y sistemas obsoletos bajo MS-DOS que limitaban la trazabilidad y el análisis de variables. Enmarcado en una investigación proyectiva y desarrollado bajo la metodología ágil Scrum, se construyó una plataforma con control de acceso basado en roles (RBAC) y base de datos relacional en Supabase que integra módulos de producción, control de defectos, generación de etiquetas con códigos de trazabilidad, auditorías internas, gestión de productos no conformes y analítica en tiempo real. Como resultado, se logró automatizar el registro de lotes, reducir errores de transcripción y agilizar la toma de decisiones gerenciales.",
       "tecnologias": [
-        "Gráficas KPI",
-        "Seguridad Basada en Captchas",
-        "Gestión de base de Datos",
-        "Manejo de Usuarios",
-        "Carga y Descarga de Documentos y Archivos"
+        "HTML",
+        "JS",
+        "CSS",
+        "PYTHON",
+        "POSTGRESQL",
+        "RENDER",
+        "SUPABASE",
+        "JSON"
       ],
       "fecha": "2026-11-12T18:03:00.000-04:00",
       "galeria": [
@@ -52,9 +55,14 @@
     },
     {
       "tecnologias": [
-        "Gestión de Base de Datos",
-        "Gestión de Usuarios",
-        "Carga y Descarga de Documentos"
+        "HTML",
+        "CSS",
+        "PHP",
+        "LARAVEL",
+        "INFINITYFREE",
+        "XAMPP",
+        "APACHE",
+        "MYSQL"
       ],
       "titulo": "Hosting Web para el Sistema Clínica del SADET",
       "galeria": [
