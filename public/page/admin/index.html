@@ -19,7 +19,7 @@
     /* Variables oficiales de Decap CMS para cambiar los colores */
     :root {
       --theme-background: #0f111a;         /* Fondo azul noche */
-      --theme-foreground: #f1f5f9;         /* Texto blanco roto */
+      --theme-foreground: #1f2937;         /* Texto oscuro para los paneles blancos */
       --theme-primary: #ff3366;            /* Acento rojo/rosa */
       --theme-primary-light: #ff6b8b;      /* Rojo más claro para hovers */
       --theme-border: #000000;             /* Bordes negros */
@@ -27,7 +27,7 @@
       --theme-font-family: 'VT323', monospace; /* Fuente retro para el cuerpo */
     }
 
-    /* Ajustes extra para forzar la fuente pixelada en los títulos y botones */
+    /* Forzar fuentes pixeladas en los títulos y botones */
     body, .css-1abc123 { 
       font-family: 'VT323', monospace !important;
     }
@@ -36,7 +36,7 @@
       font-family: 'Press Start 2P', monospace !important;
     }
 
-    /* Hacer que el fondo tenga un toque de textura o gradiente sutil */
+    /* Fondo con tu imagen pixel-art */
     body {
       background-image: linear-gradient(rgba(15, 17, 26, 0.9), rgba(15, 17, 26, 0.9)), 
                         url("/img/fondo.jpeg") !important;
@@ -45,12 +45,19 @@
       background-attachment: fixed !important;
     }
 
-    /* Estilo retro para los botones principales (como el de "Publish") */
+    /* Forzar que la barra superior y los paneles blancos tengan texto oscuro */
+    header, nav, .AppHeader, .css-1xyz {
+      color: #1f2937 !important; 
+    }
+
+    /* Estilo retro para los botones principales */
     .CMS-Button {
       border: 2px solid #000000 !important;
       box-shadow: 3px 3px 0px #000000 !important;
       transition: transform 0.1s, box-shadow 0.1s !important;
       border-radius: 4px !important;
+      background-color: var(--theme-primary) !important;
+      color: #fff !important;
     }
     
     .CMS-Button:hover {
@@ -58,10 +65,11 @@
       box-shadow: 5px 5px 0px #000000 !important;
     }
 
-    /* Redondear un poco los bordes de las tarjetas para que no se vean tan cuadradas */
+    /* Ajuste para que el panel de "Collections" resalte un poco más */
     .css-1xyz { 
       border-radius: 8px !important;
       border: 2px solid #000000 !important;
+      box-shadow: 4px 4px 0px var(--theme-primary) !important;
     }
   </style>
 </head>
