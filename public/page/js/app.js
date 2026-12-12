@@ -2,32 +2,73 @@
 
 document.addEventListener("DOMContentLoaded", async () => {
   const contenedor = document.getElementById("lista-proyectos");
+  const avatarImg = document.getElementById("avatar-perfil");
+  const bioTexto = document.getElementById("bio-perfil");
+
+  // ==========================================
+  // 1. CARGAR PERFIL (Avatar, Bio y Redes)
+  // ==========================================
+  try {
+    const resPerfil = await fetch("datos/perfil.json");
+    if (resPerfil.ok) {
+      const perfil = await resPerfil.json();
+      
+      // Actualizar Avatar
+      if (perfil.avatar && avatarImg) {
+        avatarImg.src = perfil.avatar;
+      }
+
+      // Actualizar Bio
+      if (perfil.bio && bioTexto) {
+        bioTexto.textContent = perfil.bio;
+      }
+
+      // Actualizar enlaces de Redes Sociales
+      const linkInstagram = document.getElementById("link-instagram");
+      if (perfil.instagram && linkInstagram) {
+        linkInstagram.href = `https://instagram.com/${perfil.instagram.replace('@', '')}`;
+        linkInstagram.style.display = "flex";
+      }
+
+      const linkYoutube = document.getElementById("link-youtube");
+      if (perfil.youtube && linkYoutube) {
+        linkYoutube.href = `https://youtube.com/@${perfil.youtube.replace('@', '')}`;
+        linkYoutube.style.display = "flex";
+      }
+
+      const linkTiktok = document.getElementById("link-tiktok");
+      if (perfil.tiktok && linkTiktok) {
+        linkTiktok.href = `https://tiktok.com/@${perfil.tiktok.replace('@', '')}`;
+        linkTiktok.style.display = "flex";
+      }
+    }
+  } catch (e) {
+    console.warn("Aviso: No se pudo cargar perfil.json. Usando valores por defecto.");
+  }
+
+  // ==========================================
+  // 2. CARGAR PROYECTOS
+  // ==========================================
   if (!contenedor) return;
 
   try {
-    // 1. Cargamos los datos desde el JSON que gestiona Decap CMS
     const respuesta = await fetch("datos/proyectos.json");
-    
-    // Si el archivo no existe o hay error, lanzamos excepción para ir al catch
-    if (!respuesta.ok) throw new Error("No se pudo cargar el JSON");
+    if (!respuesta.ok) throw new Error("No se pudo cargar el JSON de proyectos");
 
     const data = await respuesta.json();
     const proyectos = data.proyectos || [];
 
-    // 2. Si está vacío, mostramos mensaje
     if (proyectos.length === 0) {
       contenedor.innerHTML = `<p class="vacio">Aún no hay proyectos. ¡Vuelve pronto!</p>`;
       return;
     }
 
-    // 3. Ordenar por fecha (más recientes primero)
     const ordenados = [...proyectos].sort(
       (a, b) => new Date(b.fecha) - new Date(a.fecha)
     );
 
     const fragmento = document.createDocumentFragment();
 
-    // 4. Renderizar cada proyecto
     ordenados.forEach((p, index) => {
       const card = document.createElement("article");
       card.className = "proyecto";
@@ -43,11 +84,8 @@ document.addEventListener("DOMContentLoaded", async () => {
           })
         : "";
 
-      // Tomamos la primera imagen de la galería para la portada de la tarjeta
       const imagenPortada = p.galeria && p.galeria.length > 0 ? p.galeria[0].imagen : "";
       const totalImagenes = p.galeria ? p.galeria.length : 0;
-      
-      // Si hay más de 1 imagen, mostramos un badge con cuántas más hay
       const badge = totalImagenes > 1 ? `<span class="proyecto__badge">+${totalImagenes - 1} fotos</span>` : "";
 
       card.innerHTML = `
@@ -65,7 +103,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         </div>
       `;
 
-      // Guardamos los datos de la galería en el objeto global para que el modal los lea
       window[`galeria_${index}`] = p.galeria || [];
       fragmento.appendChild(card);
     });
@@ -73,13 +110,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     contenedor.appendChild(fragmento);
 
   } catch (error) {
-    // Si el JSON no existe todavía (porque no has creado ningún proyecto aún)
     console.warn("Aviso:", error.message);
     contenedor.innerHTML = `<p class="vacio">Aún no hay proyectos. ¡Vuelve pronto!</p>`;
   }
 });
 
-// --- LÓGICA DEL MODAL DE GALERÍA ---
+// ==========================================
+// 3. LÓGICA DEL MODAL DE GALERÍA
+// ==========================================
 let galeriaActual = [];
 let indiceActual = 0;
 

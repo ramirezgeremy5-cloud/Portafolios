@@ -14,6 +14,18 @@ collections:
   - name: "portafolio"
     label: "Portafolio"
     files:
+      # --- SECCIÓN: PERFIL ---
+      - name: "perfil"
+        label: "Mi Perfil (Avatar, Bio y Redes)"
+        file: "public/page/datos/perfil.json"
+        fields:
+          - { label: "Avatar", name: "avatar", widget: "image" }
+          - { label: "Texto de Sobre Mí", name: "bio", widget: "text" }
+          - { label: "Usuario de Instagram", name: "instagram", widget: "string", required: false }
+          - { label: "Usuario de YouTube", name: "youtube", widget: "string", required: false }
+          - { label: "Usuario de TikTok", name: "tiktok", widget: "string", required: false }
+
+      # --- SECCIÓN: PROYECTOS ---
       - name: "proyectos"
         label: "Lista de Proyectos"
         file: "public/page/datos/proyectos.json"
@@ -24,7 +36,6 @@ collections:
             fields:
               - { label: "Título", name: "titulo", widget: "string" }
               - { label: "Descripción", name: "descripcion", widget: "text" }
-              # AQUÍ ESTÁ EL CAMBIO: Una lista de imágenes con descripción
               - label: "Galería de Imágenes"
                 name: "galeria"
                 widget: "list"

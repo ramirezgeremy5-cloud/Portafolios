@@ -334,6 +334,7 @@ body.fondo-pixel {
   box-shadow: 3px 3px 0px var(--acento);
   object-fit: cover;
   flex-shrink: 0;
+  background: #000; /* Fondo por si la imagen no carga */
 }
 .sobre-mi__texto {
   display: flex;

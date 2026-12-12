@@ -47,7 +47,7 @@
   <!-- HERO (Enfoque Blog/Portafolio) -->
   <header class="hero" id="inicio">
     <h1>Hola, soy Geremy</h1>
-    <p>Programador Junior · Creador de Contenido </p>
+    <p>Programador Junior · Creador de Contenido</p>
     <div class="hero__botones">
       <a href="#proyectos" class="hero__btn">Ver mis proyectos</a>
     </div>
@@ -66,10 +66,12 @@
     <aside id="sobre-mi" class="sobre-mi">
       <h2>Sobre mí</h2>
       <div class="sobre-mi__contenido">
-        <img src="img/avatar.png" alt="Avatar de Geremy" class="sobre-mi__avatar">
+        <!-- ID: avatar-perfil para que JS lo actualice desde el CMS -->
+        <img id="avatar-perfil" src="img/avatar.png" alt="Avatar de Geremy" class="sobre-mi__avatar">
         
         <div class="sobre-mi__texto">
-          <p>Soy Geremy Ramirez, también conocido como GerenteDev. Me apasiona crear cosas para la web, experimentar con nuevas tecnologías y compartir lo que aprendo en el camino.</p>
+          <!-- ID: bio-perfil para que JS lo actualice desde el CMS -->
+          <p id="bio-perfil">Soy Geremy Ramirez, también conocido como GerenteDev. Me apasiona crear cosas para la web, experimentar con nuevas tecnologías y compartir lo que aprendo en el camino.</p>
           
           <div class="sobre-mi__skills">
             <span class="chip">HTML</span>
@@ -87,7 +89,7 @@
 
   <!-- FOOTER (Redes Sociales con Iconos) -->
   <footer id="contacto" class="footer">
-    <p>© 2026 Ing.Geremy Ramirez · Todos los Derechos Reservados</p>
+    <p>© 2026 Ing. Geremy Ramirez · Todos los Derechos Reservados</p>
     
     <div class="footer__links">
       <a href="mailto:ramirezgeremy5@gmail.com" title="Gmail" aria-label="Gmail">
@@ -96,13 +98,14 @@
       <a href="https://github.com/ramirezgeremy5-cloud" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
         <i class="fa-brands fa-github"></i>
       </a>
-      <a href="https://www.instagram.com/thegerentedev/" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
+      <!-- IDs para que JS actualice los links si cambian desde el CMS -->
+      <a id="link-instagram" href="https://www.instagram.com/thegerentedev/" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
         <i class="fa-brands fa-instagram"></i>
       </a>
-      <a href="https://www.youtube.com/@TheGerenteDev18" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">
+      <a id="link-youtube" href="https://www.youtube.com/@TheGerenteDev18" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">
         <i class="fa-brands fa-youtube"></i>
       </a>
-      <a href="https://www.tiktok.com/@thegerentedev?lang=es-419" target="_blank" rel="noopener" title="TikTok" aria-label="TikTok">
+      <a id="link-tiktok" href="https://www.tiktok.com/@thegerentedev?lang=es-419" target="_blank" rel="noopener" title="TikTok" aria-label="TikTok">
         <i class="fa-brands fa-tiktok"></i>
       </a>
     </div>
