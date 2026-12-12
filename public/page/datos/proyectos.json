@@ -69,6 +69,31 @@
       ],
       "descripcion": "Se llevó a cabo modificaciones y mantenimiento correctivo al sistema, para luego ser alojado a su respectivo hosting en Wasmer y poder ser usado de forma web/online.",
       "fecha": "2026-11-05T02:34:00.000-04:00"
+    },
+    {
+      "tecnologias": [
+        "HTML",
+        "CSS",
+        "PHP",
+        "LARAVEL",
+        "INFINITYFREE",
+        "XAMPP",
+        "APACHE",
+        "MYSQL"
+      ],
+      "titulo": "Hosting Web para el Sistema de Gestión Escolar para la E.T Pedro García Leal",
+      "descripcion": "Se llevó a cabo modificaciones y mantenimiento correctivo al sistema, para luego ser alojado a su respectivo hosting en infinityFree y poder ser usado de forma web/online, principalmente para el uso Docente, Directivo, Administrativo y Estudiantil, funcionando además como noticiero escolar y carga de notas.",
+      "galeria": [
+        {
+          "imagen": "/img/proyectos/captura-de-pantalla-2026-12-12-023728.png",
+          "descripcion_imagen": "Panel Principal"
+        },
+        {
+          "imagen": "/img/proyectos/captura-de-pantalla-2026-12-12-023716.png",
+          "descripcion_imagen": "Sistema de Inicio de Sesión/Loggeo"
+        }
+      ],
+      "fecha": "2026-11-06T02:40:00.000-04:00"
     }
   ]
 }
