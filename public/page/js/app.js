@@ -21,18 +21,33 @@ document.addEventListener("DOMContentLoaded", async () => {
         bioTexto.textContent = perfil.bio;
       }
 
+      // --- NUEVO: Actualizar Gmail ---
+      const linkGmail = document.getElementById("link-gmail");
+      if (perfil.gmail && linkGmail) {
+        linkGmail.href = `mailto:${perfil.gmail}`;
+      }
+
+      // --- NUEVO: Actualizar GitHub ---
+      const linkGithub = document.getElementById("link-github");
+      if (perfil.github && linkGithub) {
+        linkGithub.href = `https://github.com/${perfil.github.replace('@', '')}`;
+      }
+
+      // Actualizar Instagram
       const linkInstagram = document.getElementById("link-instagram");
       if (perfil.instagram && linkInstagram) {
         linkInstagram.href = `https://instagram.com/${perfil.instagram.replace('@', '')}`;
         linkInstagram.style.display = "flex";
       }
 
+      // Actualizar YouTube
       const linkYoutube = document.getElementById("link-youtube");
       if (perfil.youtube && linkYoutube) {
         linkYoutube.href = `https://youtube.com/@${perfil.youtube.replace('@', '')}`;
         linkYoutube.style.display = "flex";
       }
 
+      // Actualizar TikTok
       const linkTiktok = document.getElementById("link-tiktok");
       if (perfil.tiktok && linkTiktok) {
         linkTiktok.href = `https://tiktok.com/@${perfil.tiktok.replace('@', '')}`;
