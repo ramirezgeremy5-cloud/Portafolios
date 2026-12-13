@@ -21,6 +21,10 @@ collections:
         fields:
           - { label: "Avatar", name: "avatar", widget: "image" }
           - { label: "Texto de Sobre Mí", name: "bio", widget: "text" }
+          # --- CAMPOS NUEVOS ---
+          - { label: "Correo de Gmail", name: "gmail", widget: "string", required: false }
+          - { label: "Usuario de GitHub (sin @)", name: "github", widget: "string", required: false }
+          # ---------------------
           - { label: "Usuario de Instagram", name: "instagram", widget: "string", required: false }
           - { label: "Usuario de YouTube", name: "youtube", widget: "string", required: false }
           - { label: "Usuario de TikTok", name: "tiktok", widget: "string", required: false }
